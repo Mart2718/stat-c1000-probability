@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Probabilistically | STAT C1000</title>
+<style>
+:root{--ink:#142b38;--muted:#405660;--paper:#fbfaf6;--panel:#fff;--line:#cbd5d5;--teal:#125e58;--teal-dark:#0b4743;--soft:#e5f1ee;--gold:#805416;--gold-soft:#fcf1d8;--navy:#173c4a;--focus:#a8410c;--shadow:0 10px 28px #142b3810}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font:1.06rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,p{margin:0 0 .8rem}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(2rem,5vw,3.6rem);font-family:Georgia,serif;font-weight:700;max-width:18ch}h2{font-size:clamp(1.65rem,3.5vw,2.45rem);font-family:Georgia,serif}h3{font-size:1.16rem;letter-spacing:0}p:last-child{margin-bottom:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:700;min-height:44px;padding:.65rem 1rem;border-radius:.55rem;border:2px solid var(--teal);background:var(--teal);color:#fff;line-height:1.3}button:hover:not(:disabled){background:var(--teal-dark);border-color:var(--teal-dark)}button.secondary{background:#fff;color:var(--teal-dark)}button.secondary:hover:not(:disabled){background:var(--soft);border-color:var(--teal)}button:disabled{cursor:default;background:#ecefed;color:#405660;border-color:#98a6a4}a{color:var(--teal-dark);text-decoration-thickness:2px;text-underline-offset:3px}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.skip{position:absolute;top:-100px;left:1rem;background:#fff;z-index:9;padding:.7rem}.skip:focus{top:1rem}.shell{max-width:1150px;margin:auto;padding:0 24px}.mast{background:#fff;border-bottom:1px solid var(--line)}.mast .shell{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.06em;color:var(--teal-dark);font-size:.86rem;text-transform:uppercase}.meta{color:var(--muted);font-size:.9rem}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:2.5rem}.side nav{display:grid;gap:.35rem}.side .navtitle{font:800 .85rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;color:var(--muted)}.side button{display:flex;gap:.7rem;align-items:center;text-align:left;font-size:.95rem;font-weight:600;color:var(--ink);background:transparent;min-height:48px;border:1px solid transparent;padding:.6rem .65rem;width:100%}.side button:hover{background:#edf2ef;border-color:var(--line)}.side button[aria-current="step"]{background:var(--soft);border:2px solid var(--teal);color:var(--teal-dark);font-weight:800}.stepnum{width:1.65rem;min-width:1.65rem;height:1.65rem;display:grid;place-items:center;border:1px solid #a6b9b5;border-radius:50%;font-size:.85rem;font-variant-numeric:tabular-nums}.side button[aria-current="step"] .stepnum{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}.side .note{font-size:.88rem;color:var(--muted);padding-top:1rem;border-top:1px solid var(--line);margin-top:1.2rem}.main{min-width:0}.progressline{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);margin-bottom:1rem}.progressline progress{flex:1;height:.65rem;accent-color:var(--teal);border:0;background:var(--soft);border-radius:99px}.progressline progress::-webkit-progress-bar{background:#dbe5e0;border-radius:99px}.progressline progress::-webkit-progress-value{background:var(--teal);border-radius:99px}.slide{padding:clamp(1rem,3.7vw,2.4rem);background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);min-width:0}.eyebrow{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.77rem;color:var(--teal-dark);margin-bottom:.7rem}.lead{font-size:1.12rem;line-height:1.65;color:var(--muted);max-width:68ch}.intro{background:var(--navy);color:#fff;margin:-.05rem -.05rem 1.2rem;padding:clamp(1.2rem,3vw,2rem);border-radius:.75rem}.intro .eyebrow,.intro .lead{color:#e4f2ed}.intro h1{margin-bottom:1rem}.intro .lead{max-width:56ch}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:1rem 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}.mini{border:1px solid var(--line);border-radius:.75rem;padding:1rem;min-width:0;background:#fff}.mini .tag{font-size:.78rem;text-transform:uppercase;color:var(--muted);font-weight:750;letter-spacing:.055em;margin:0 0 .45rem}.big{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.04em;font-weight:800;color:var(--teal-dark);font-variant-numeric:tabular-nums;margin-bottom:.6rem}.mini p{font-size:1rem;line-height:1.55}.mini h3{margin-top:.6rem}.tilegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:220px;margin:.8rem 0}.tilegrid span{min-height:29px;aspect-ratio:1.25;display:grid;place-items:center;border-radius:4px;font-weight:800;font-size:.85rem;background:#e8f1ed;color:#124f48;border:1px solid #9dbeb7}.tilegrid span.blue{background:#ecedf7;color:#352b79;border-color:#b5b5d1}.tilegrid span.late{background:#f9edd8;color:#704913;border-color:#d3b781}.tilegrid.small{grid-template-columns:repeat(10,minmax(0,1fr));max-width:none}.horizon{display:flex;align-items:center;gap:.5rem;margin:1rem 0;line-height:1.3;color:var(--muted);font-size:.86rem}.horizon .rule{border-top:2px dashed #778991;flex:1}.callout{margin:1.2rem 0;padding:1rem 1.15rem;background:var(--soft);border-left:5px solid var(--teal);border-radius:.35rem .6rem .6rem .35rem}.callout strong,.callout h3{color:var(--teal-dark)}.callout.warn{background:var(--gold-soft);border-color:var(--gold)}.callout.warn strong,.callout.warn h3{color:#704610}.plainlist{margin:.7rem 0 1rem;padding-left:1.4rem}.plainlist li{margin:.4rem 0}.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:1rem}.feedback{background:var(--soft);border:1px solid #95b8ad;border-radius:.6rem;padding:1rem;margin-top:1rem;overflow-wrap:anywhere}.feedback:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.quiz{margin:1.2rem 0;border:0;padding:0;min-width:0}.quiz legend{font-weight:800;font-size:1.08rem;padding:0;margin:0 0 .7rem}.choice{display:flex;align-items:flex-start;gap:.7rem;border:1px solid #b7c8c5;padding:.85rem;border-radius:.6rem;margin-bottom:.5rem;cursor:pointer;min-height:44px}.choice:has(input:checked){background:var(--soft);border:2px solid var(--teal);padding:calc(.85rem - 1px)}.choice input{accent-color:var(--teal);flex-shrink:0;width:1.3rem;height:1.3rem;margin:.2rem 0 0}.choice:focus-within{outline:2px solid var(--focus);outline-offset:2px}.forecast{background:var(--navy);color:#fff;border-radius:.8rem;padding:1.3rem;margin:1rem 0}.forecast strong{color:#fff;font-size:clamp(2.5rem,5vw,4rem);display:block;line-height:1.12;margin-bottom:.5rem}.forecast p{color:#f0f7f4}.bars{display:grid;gap:.9rem;margin:1rem 0}.barhead{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;font-weight:700;margin-bottom:.4rem}.bartrack{height:1rem;background:#dce4e1;border-radius:99px;overflow:hidden}.barfill{height:100%;background:var(--teal)}.barfill.hatched{background:repeating-linear-gradient(45deg,#347069,#347069 5px,#cee0da 5px,#cee0da 9px)}.smalltext{font-size:.9rem;color:var(--muted)}.result{padding:1rem;border:1px solid var(--line);border-radius:.6rem;background:#f5f9f6;margin-top:1rem}.result .big{font-size:2.2rem;margin-bottom:.4rem}.estimate{padding:1.15rem;border:1px solid var(--line);border-radius:.75rem;margin:1rem 0}.estimate label{font-weight:750;display:block}.estimate input[type=range]{width:100%;min-height:44px;accent-color:var(--teal);margin:.35rem 0;cursor:pointer}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem;gap:.5rem}.estimate-val{font-variant-numeric:tabular-nums;font-size:2.4rem;font-weight:800;color:var(--teal-dark)}textarea{display:block;width:100%;border:1px solid #78908d;border-radius:.55rem;padding:.75rem;min-height:110px;resize:vertical;background:#fff}label.block{display:block;font-weight:700;margin:.85rem 0 .35rem}.footnav{display:flex;justify-content:space-between;gap:.75rem;margin-top:1.2rem;flex-wrap:wrap}.footnav button{min-width:130px}.footnav .next{margin-left:auto}.rule-top{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.4rem}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.source{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:1.4rem}.end-summary{display:grid;gap:.7rem;margin:1rem 0}.end-summary div{padding:1rem;border-left:4px solid var(--teal);background:#f2f7f4;border-radius:.25rem .55rem .55rem .25rem}.end-summary strong{display:block}.footer{color:var(--muted);text-align:center;border-top:1px solid var(--line);padding:1rem;font-size:.86rem}[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:1rem}.side .navtitle{margin-bottom:.5rem}.side nav{grid-template-columns:repeat(3,minmax(0,1fr))}.side .note{display:none}.side button{padding:.5rem;font-size:.83rem}.stepnum{width:1.35rem;min-width:1.35rem;height:1.35rem}.grid3{grid-template-columns:1fr}.mini{position:relative}.mini .tilegrid{max-width:250px}}
+@media(max-width:520px){.shell{padding-left:12px;padding-right:12px}.layout{padding-top:1rem}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.slide{padding:1rem}.grid2{grid-template-columns:1fr}.mast .shell{gap:.3rem}.progressline{gap:.5rem}.footnav button{min-width:0}.tilegrid.small{grid-template-columns:repeat(5,minmax(0,1fr))}.actions button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.side,.footnav,.progressline,.mast,.footer,.actions,button,.skip{display:none!important}.layout{display:block}.slide[hidden]{display:block!important}.slide{break-inside:auto;box-shadow:none;border:0;margin-bottom:1rem;page-break-after:always}.intro,.forecast{color:#142b38;background:#fff;border:1px solid #555}.intro .lead,.intro .eyebrow,.forecast strong,.forecast p{color:#142b38}}
+.roadmap{list-style:none;margin:1.3rem 0;padding:0;display:grid;gap:.85rem}.roadmap li{position:relative;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:.6rem;padding:1rem 1.15rem;background:#fff;min-width:0}.roadmap li .module-label{font-size:.83rem;font-weight:800;color:var(--teal-dark);margin:0 0 .35rem}.roadmap li h3{margin:0 0 .5rem;font-size:1.18rem}.roadmap li p{margin:0 0 .5rem}.roadmap li p:last-child{margin-bottom:0}.roadmap li .reminder{font-weight:650;color:var(--muted)}.roadmap li.future{background:var(--soft);border-style:solid;border-color:#8cafa6;border-left-color:var(--teal-dark)}.closing-message{margin:1.4rem 0;padding:1.3rem;background:var(--navy);color:#fff;border-radius:.75rem}.closing-message h3{font:700 1.4rem/1.25 Georgia,serif;color:#fff}.closing-message p{color:#f0f7f4}.journey-line{font-weight:750;color:var(--teal-dark);padding:.7rem 0;overflow-wrap:anywhere}@media print{.closing-message{background:#fff;color:#142b38;border:1px solid #555}.closing-message h3,.closing-message p{color:#142b38}.roadmap li{break-inside:avoid}}
+
+.hero-title{font-size:clamp(2rem,5vw,3.6rem);font-family:Georgia,serif;font-weight:700;max-width:18ch;margin-bottom:1rem}.side button{overflow-wrap:anywhere}.side button:disabled{color:#405660}.slide{overflow-wrap:anywhere}.progressline progress{min-width:0}.intro .hero-title:focus-visible{outline:3px solid #fff;outline-offset:4px}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{outline:3px solid var(--focus);outline-offset:4px}button,input[type=range],summary{min-height:44px}summary{padding:.45rem 0}a{overflow-wrap:anywhere}.choice:has(input:disabled){cursor:default}@media(forced-colors:active){button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible,.intro .hero-title:focus-visible{outline:3px solid Highlight;outline-offset:3px}.bartrack{border:1px solid CanvasText}.barfill{background:Highlight!important}.side button[aria-current="step"]{border:2px solid Highlight}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="mast"><div class="shell"><div class="brand">STAT C1000 · Module 4</div><span class="meta">Self-paced introduction · 10–15 minutes</span></div></header>
+<div class="shell layout">
+<aside class="side"><p class="navtitle">Explore the lesson</p><nav aria-label="Lesson sections" id="stepnav">
+<button type="button" data-go="0" aria-current="step"><span class="stepnum" aria-hidden="true">1</span> Same number, different meaning</button>
+<button type="button" data-go="1"><span class="stepnum" aria-hidden="true">2</span> Sources of probability</button>
+<button type="button" data-go="2"><span class="stepnum" aria-hidden="true">3</span> Precision and trust</button>
+<button type="button" data-go="3"><span class="stepnum" aria-hidden="true">4</span> One outcome ≠ certainty</button>
+<button type="button" data-go="4"><span class="stepnum" aria-hidden="true">5</span> Estimate and update</button>
+<button type="button" data-go="5"><span class="stepnum" aria-hidden="true">6</span> Take it with you</button>
+<button type="button" data-go="6"><span class="stepnum" aria-hidden="true">7</span> Our probability journey</button>
+</nav><p class="note">Move forward, revisit a section, or take your time with an activity. Your responses stay on this page and are not submitted.</p></aside>
+<main class="main" id="main" tabindex="-1">
+<h1 class="visually-hidden">STAT C1000: Thinking Probabilistically</h1>
+<div class="progressline"><span id="count">Section 1 of 7</span><progress id="progress" max="7" value="1" aria-label="Lesson section progress"></progress></div>
+<noscript><p class="callout warn">JavaScript is needed for the interactive activities. The main lesson text is shown below; interactive reveals and feedback require JavaScript.</p><style>.slide[hidden]{display:block!important;margin-top:1rem}.side,.footnav,.progressline,.actions,button,input,textarea,.quiz{display:none!important}</style></noscript>
+<section class="slide" id="s1" aria-labelledby="h1">
+<div class="intro"><p class="eyebrow">Before we calculate</p><h2 id="h1" class="hero-title" tabindex="-1">Thinking probabilistically</h2><p class="lead">Every day, we make decisions without knowing exactly what will happen. Probability gives us a way to describe uncertainty, think critically about predictions, and make more informed decisions.</p></div>
+<h3>Same number, different meaning</h3>
+<p>Consider three situations. Each uses the same number. Would you trust each probability in the same way?</p>
+<div class="grid3">
+<article class="mini"><p class="tag">A · A fair game</p><div class="big">80%</div><p>Chance of drawing a green card at random from ten cards: eight green and two blue.</p><div class="tilegrid" aria-hidden="true"><span>G</span><span>G</span><span>G</span><span>G</span><span>G</span><span>G</span><span>G</span><span>G</span><span class="blue">B</span><span class="blue">B</span></div></article>
+<article class="mini"><p class="tag">B · The morning commute</p><div class="big">80%</div><p>Estimated chance a bus arrives on time tomorrow because it arrived on time on 16 of the last 20 mornings.</p><div class="tilegrid small" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span class="late">L</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span class="late">L</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span class="late">L</span><span>✓</span><span class="late">L</span><span>✓</span></div><p class="smalltext">16 on time · 4 late</p></article>
+<article class="mini"><p class="tag">C · An uncertain future</p><div class="big">80%</div><p>A hypothetical expert's estimate that AI will dramatically transform your chosen career in the next ten years.</p><div class="horizon" aria-hidden="true"><span>Today</span><span class="rule"></span><strong>?</strong><span class="rule"></span><span>10 years</span></div></article>
+</div>
+<h3>Think before moving on</h3><ul class="plainlist"><li>Where did each 80% come from?</li><li>What assumptions are being made?</li><li>What additional evidence would you want?</li></ul>
+<details><summary><strong>Reveal a way to think about these examples</strong></summary><div class="callout"><p>A is derived from a specified model. B uses observed data to estimate a future chance. C may use evidence and judgment, but the basis is not provided. The same numerical value can have very different foundations.</p></div></details>
+</section>
+<section class="slide" id="s2" aria-labelledby="h2" hidden>
+<p class="eyebrow">Building the idea</p><h2 id="h2" tabindex="-1">Where do probabilities come from?</h2><p class="lead">A probability is a number from 0 to 1 (or 0% to 100%) that describes the likelihood of an event. There are several ways of arriving at that number.</p>
+<div class="grid3">
+<article class="mini"><p class="tag">Mathematical model</p><h3>Theoretical</h3><p>Reason from a model and its assumptions.</p><p><strong>Example:</strong> 8 out of 10 cards are green, and every card is equally likely to be drawn.</p><p><strong>Ask:</strong> Are the model's assumptions reasonable?</p></article>
+<article class="mini"><p class="tag">Observed data</p><h3>Empirical</h3><p>Estimate a probability using observations or past results.</p><p><strong>Example:</strong> A bus arrived on time on 16 of 20 mornings, so we estimate its on-time chance as 80%.</p><p><strong>Ask:</strong> Are the observations sufficient and relevant?</p></article>
+<article class="mini"><p class="tag">Informed judgment</p><h3>Subjective</h3><p>Express a degree of belief based on available information, experience, and reasoning.</p><p><strong>Example:</strong> An expert assesses how AI might affect a career in the future.</p><p><strong>Ask:</strong> What supports the judgment?</p></article>
+</div>
+<div class="callout"><strong>These approaches can work together.</strong><p>A forecast can combine historical data, a mathematical model, and informed judgment. No approach deserves automatic trust; the evidence and assumptions matter.</p></div>
+<fieldset class="quiz" id="sourceQuiz"><legend>A student estimates a 70% chance of finishing an assignment on time based on their schedule and past experiences. Which description best fits the estimate?</legend><label class="choice"><input type="radio" name="source" value="theory"> Theoretical: calculated from equally likely outcomes.</label><label class="choice"><input type="radio" name="source" value="emp"> Empirical: a directly measured relative frequency.</label><label class="choice"><input type="radio" name="source" value="judgment"> Subjective: an informed judgment that may be supported by experience and data.</label></fieldset>
+<button type="button" id="checkSource">Check my thinking</button><div class="feedback" id="sourceFeedback" role="status" aria-live="polite"></div>
+</section>
+<section class="slide" id="s3" aria-labelledby="h3" hidden>
+<p class="eyebrow">Evaluating claims</p><h2 id="h3" tabindex="-1">The illusion of precision</h2><p class="lead">When someone gives us a probability, the number alone does not tell us whether the prediction is well supported.</p>
+<div class="forecast"><p class="eyebrow" style="color:#dcece6">Hypothetical prediction</p><strong>73.5%</strong><p>There is a 73.5% chance that AI will fundamentally change your profession within the next ten years.</p></div>
+<h3>Before accepting the number, what would you want to know?</h3>
+<div class="grid2"><div class="mini"><h3>Define the event</h3><p>What would count as a fundamental change, and when would we know whether it happened?</p></div><div class="mini"><h3>Investigate the evidence</h3><p>Does this estimate come from comparable data, a tested model, expert judgment, or something else?</p></div></div>
+<fieldset class="quiz" id="precisionQuiz"><legend>Which statement is most reasonable?</legend><label class="choice"><input type="radio" name="precision" value="precise"> The decimal point makes this estimate more trustworthy.</label><label class="choice"><input type="radio" name="precision" value="impossible"> If an event hasn't happened before, there is no useful way to reason about uncertainty.</label><label class="choice"><input type="radio" name="precision" value="evidence"> The estimate might be useful, but its credibility depends on the evidence, assumptions and reasoning behind it.</label></fieldset>
+<button type="button" id="checkPrecision">Check my thinking</button><div class="feedback" id="precisionFeedback" role="status" aria-live="polite"></div>
+<div class="callout warn"><strong>A precise number is not necessarily an accurate number.</strong><p>For unique or unprecedented events, a numerical estimate can be difficult to validate. That is a reason to be transparent about uncertainty, not a reason to abandon probabilistic thinking.</p></div>
+</section>
+<section class="slide" id="s4" aria-labelledby="h4" hidden>
+<p class="eyebrow">The single-event problem</p><h2 id="h4" tabindex="-1">What if the unlikely outcome happens?</h2><p class="lead">Imagine the same ten cards from our first example. Eight are green and two are blue. Assume each is equally likely to be drawn.</p>
+<div class="grid2"><div class="mini"><p class="tag">Your prediction</p><div class="big">80%</div><p>Chance of green</p><div class="bartrack" aria-hidden="true"><div class="barfill" style="width:80%"></div></div></div><div class="mini"><p class="tag">The other possibility</p><div class="big">20%</div><p>Chance of blue</p><div class="bartrack" aria-hidden="true"><div class="barfill" style="width:20%"></div></div></div></div>
+<button type="button" id="revealOutcome" aria-controls="outcome" aria-expanded="false">Reveal one example outcome</button>
+<div class="result" id="outcome" hidden><p class="tag">One example draw</p><p class="big" style="color:#352b79">Blue.</p><p>Not the more likely result. But it was a possible result all along.</p></div>
+<fieldset class="quiz" id="outcomeQuiz"><legend>Suppose the card drawn is blue. What does this tell us about the original 80% probability?</legend><label class="choice"><input type="radio" name="outcome" value="wrong"> It must have been wrong because green did not occur.</label><label class="choice"><input type="radio" name="outcome" value="notcertain"> A less likely outcome occurred. One draw does not establish that the probability was wrong.</label><label class="choice"><input type="radio" name="outcome" value="proof"> It proves that the probability was correct.</label></fieldset>
+<button type="button" id="checkOutcome">Check my thinking</button><div class="feedback" id="outcomeFeedback" role="status" aria-live="polite"></div>
+<div class="rule-top"><h3>Now look at many outcomes.</h3><p>Simulate repeated draws with replacement under the same model. The theoretical probability remains 80%, but observed results vary.</p>
+<div class="actions"><button type="button" id="draw10">Simulate 10 draws</button><button type="button" id="draw100" class="secondary">Simulate 100 draws</button><button type="button" id="resetSim" class="secondary">Reset</button></div>
+<div class="result" id="simulationResult"><p class="smalltext">Results from your simulation will appear here.</p><div class="bars" id="simBars" hidden><div><div class="barhead"><span>Model: chance of green</span><span>80%</span></div><div class="bartrack" aria-hidden="true"><div class="barfill" style="width:80%"></div></div></div><div><div class="barhead"><span>Observed green draws</span><span id="obsPct">—</span></div><div class="bartrack" aria-hidden="true"><div class="barfill hatched" id="obsBar" style="width:0%"></div></div></div></div><p id="simText" role="status" aria-live="polite"></p></div>
+<p class="smalltext">Each simulation starts fresh. This is a computer-generated example, not observed real-world data. Try each button more than once; even 100 draws need not give exactly 80%.</p></div>
+<div class="callout"><h3>Outcome quality is not decision quality.</h3><p>Suppose you choose the outcome with the greater chance of occurring, and the other outcome occurs. Your choice may still have been reasonable given what you knew. Conversely, a favorable outcome does not automatically justify a poorly supported decision. The consequences and available alternatives also matter when choosing what to do.</p><p>In <em>Thinking in Bets</em>, Annie Duke discusses this tendency to judge a decision by its result, often called <em>resulting</em>.</p></div>
+<p>For a single future event, we may eventually learn whether it happened, but that alone usually cannot tell us whether our original probability estimate was well calibrated. We can examine the evidence and model, and where possible evaluate many comparable forecasts over time. New evidence can still justify revising our estimates.</p>
+<p class="source">Connection for further reading: Annie Duke, <em>Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts</em> (2018). For a short, text-based exploration, see her article <a href="https://www.annieduke.com/dont-be-a-resulter/">Don’t Be a Resulter</a>.</p>
+</section>
+<section class="slide" id="s5" aria-labelledby="h5" hidden>
+<p class="eyebrow">Reasoning with new information</p><h2 id="h5" tabindex="-1">You are the probability estimator</h2><p class="lead">Imagine you have an assignment due tomorrow evening. Think about your schedule, your preparation and how long you expect the work to take.</p>
+<div class="estimate"><label for="original">What is your estimated chance of completing the assignment on time?</label><div><output id="originalVal" for="original" class="estimate-val">70%</output></div><input type="range" id="original" min="0" max="100" step="5" value="70" aria-valuetext="70 percent" aria-describedby="originalScale"><div class="scale" id="originalScale"><span>0% · Impossible</span><span>50%</span><span>100% · Certain</span></div><label for="whyOriginal" class="block">What information supports your estimate?</label><textarea id="whyOriginal" rows="3" placeholder="Think about the information you have right now."></textarea></div>
+<button type="button" id="revealInfo" aria-controls="newInfo" aria-expanded="false">Commit to estimate and reveal new information</button>
+<div id="newInfo" hidden>
+<div class="callout warn"><h3>New information</h3><p>You discover that the assignment will require twice as much time as you originally expected. Your deadline has not changed.</p></div>
+<div class="estimate"><p class="smalltext">Your committed original estimate: <strong id="committed">70%</strong></p><label for="updated">Given this information, what is your revised estimate?</label><div><output id="updatedVal" for="updated" class="estimate-val">70%</output></div><input type="range" id="updated" min="0" max="100" step="5" value="70" aria-valuetext="70 percent" aria-describedby="updatedScale"><div class="scale" id="updatedScale"><span>0% · Impossible</span><span>50%</span><span>100% · Certain</span></div><p id="changeText" class="smalltext" role="status" aria-live="polite">No change from your original estimate.</p><label class="block" for="whyUpdated">Why did you change your estimate, or why did you keep it the same?</label><textarea id="whyUpdated" rows="3" placeholder="Consider what the new information means for your original reasoning."></textarea><p class="smalltext">There is no single correct estimate here. The goal is to justify your thinking, not to guess a particular number.</p></div>
+<div class="callout"><strong>Our probability estimates can change when our information changes.</strong><p>Conditional probability describes the likelihood of an event given other information. Revising our estimates as evidence arrives is a practical way to think about this idea. We will explore how to calculate conditional probabilities in Learn 4.1.</p><p>If the assignment ultimately is or isn't completed, that outcome alone does not establish that either estimate was correct or incorrect. Review what you knew and how you reasoned at the time.</p></div>
+</div>
+</section>
+<section class="slide" id="s6" aria-labelledby="h6" hidden>
+<p class="eyebrow">Before you start S8</p><h2 id="h6" tabindex="-1">Take this thinking with you</h2><p class="lead">In the next few modules, we will use mathematics to describe uncertain outcomes, understand variation and make decisions. Keep asking these questions as you go.</p>
+<div class="end-summary"><div><strong>1. What does this probability mean?</strong> Identify the event and what its likelihood represents.</div><div><strong>2. Where did the probability come from?</strong> Look for a model, observed data, informed judgment, or a combination.</div><div><strong>3. What supports the number?</strong> Examine assumptions, evidence, precision, and limitations.</div><div><strong>4. What can we learn from the outcome?</strong> Do not confuse an outcome with certainty, or a result with the quality of a decision.</div><div><strong>5. How should new information change our thinking?</strong> Be willing to revise estimates as evidence changes.</div></div>
+<fieldset class="quiz" id="exitQuiz"><legend>A forecast says there is a 90% chance of rain, but it doesn't rain. What is the most statistically thoughtful response?</legend><label class="choice"><input type="radio" name="exit" value="wrong"> The forecast was definitely wrong.</label><label class="choice"><input type="radio" name="exit" value="perfect"> The forecast was definitely right.</label><label class="choice"><input type="radio" name="exit" value="investigate"> No rain was a possible outcome. I would consider how the forecast was developed and how well similar forecasts perform over time.</label></fieldset>
+<button type="button" id="checkExit">Check my thinking</button><div id="exitFeedback" class="feedback" role="status" aria-live="polite"></div>
+<div class="callout"><h3>Keep these questions in mind</h3><p>Learning probability is not just about calculating uncertainty. It is about learning to reason under uncertainty.</p><p>Continue to the final section to see how our probability lessons build on these ideas.</p></div>
+</section>
+<section class="slide" id="roadmap" aria-labelledby="h7" hidden>
+<p class="eyebrow">Where do we go from here?</p>
+<h2 id="h7" tabindex="-1">Our journey through probability</h2>
+<p class="lead">Each upcoming module gives us a mathematical tool to help answer a bigger question about uncertainty. Come back to this roadmap whenever you find yourself wondering why we are learning a particular calculation or probability model.</p>
+<ol class="roadmap" role="list">
+<li><p class="module-label">Module 4 · Basic Probability (S8)</p><h3>How can we quantify uncertainty?</h3><p>Where do probabilities come from, what do they mean, and what supports them? We will use probability to describe events and investigate how additional information changes their likelihood.</p><p class="reminder">Remember: A precise number is not necessarily a well-supported number.</p></li>
+<li><p class="module-label">Module 5 · Discrete Probability &amp; Expected Value (S9)</p><h3>What can we expect when multiple outcomes are possible?</h3><p>We will describe possible numerical outcomes, the probabilities associated with them, what we can expect in the long run, and how much variability is possible.</p><p class="reminder">Remember: An expected value is a long-run average, not a guaranteed outcome.</p></li>
+<li><p class="module-label">Module 6 · Binomial Distribution (S10)</p><h3>What patterns emerge when uncertain events are repeated?</h3><p>We will model the number of successes in repeated trials under specific assumptions and investigate how likely or unusual the resulting counts are.</p><p class="reminder">Remember: An unlikely outcome is not necessarily impossible, and one result doesn't establish whether a model is correct.</p></li>
+<li><p class="module-label">Through Module 8 · Normal Distribution &amp; Central Limit Theorem (S11–S12)</p><h3>How can we make sense of variability?</h3><p>We will use the normal distribution to model quantitative outcomes when appropriate, then investigate how sample means and sample proportions vary from sample to sample. This helps us understand the uncertainty behind statistical estimates.</p><p class="reminder">Remember: A probability model represents reality; it is not reality itself. Different random samples can produce different results even when they come from the same population.</p></li>
+<li class="future"><p class="module-label">Looking ahead · Making Decisions Under Uncertainty</p><h3>How can we make better-informed decisions?</h3><p>After Module 8, we will bring these ideas together by evaluating evidence, considering risks and consequences, revising beliefs, and making decisions when outcomes are uncertain. This prepares us for our Navigating Uncertainty assignment and, afterward, statistical inference.</p><p class="reminder">Remember: We can make a well-reasoned decision and still experience an unfavorable outcome.</p><p>When you reach the end of Module 8, revisit <a href="STAT_C1000_Making_Decisions_Under_Uncertainty.html">Making Decisions Under Uncertainty</a>.</p></li>
+</ol>
+<p class="journey-line">Quantify uncertainty → Model uncertainty → Reason with uncertainty → Make decisions under uncertainty.</p>
+<div class="closing-message"><h3>A reminder from Dr. Romero</h3><p>As we move through these modules, there may be times when you find yourself focused on formulas, calculations, or using statistical software. When that happens, take a step back and remind yourself why we are learning these tools. Each one helps us better understand uncertainty and make sense of the world around us.</p><p>Return to this introduction whenever you need to reconnect with the bigger picture. Keep asking where the probabilities come from, what supports them, and how they can help you think more clearly and make more informed decisions.</p></div>
+<div class="callout"><h3>Ready for Learn 4.1</h3><p>Return to your course module and begin <strong>Learn 4.1 — Probability Terminology (S8)</strong>.</p></div>
+</section>
+<nav class="footnav" aria-label="Lesson navigation"><button class="secondary" type="button" id="prev" disabled>← Previous</button><button class="next" type="button" id="next">Next section →</button></nav>
+</main></div>
+<footer class="footer">STAT C1000 · Introduction to probability</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sections=Array.from(document.querySelectorAll(".slide"));
+const navButtons=Array.from(document.querySelectorAll("[data-go]"));
+let current=0;
+function go(i){
+ if(i<0||i>=sections.length)return;
+ current=i;
+ sections.forEach((s,j)=>s.hidden=j!==i);
+ navButtons.forEach((n,j)=>{if(j===i)n.setAttribute("aria-current","step");else n.removeAttribute("aria-current");});
+ $("count").textContent="Section "+(i+1)+" of "+sections.length;
+ $("progress").value=i+1;
+ $("prev").disabled=i===0;
+ $("next").textContent=i===sections.length-1?"Back to beginning ↶":"Next section →";
+ // A sharable anchor permits a direct return to the roadmap from later course modules.
+ try {
+   const url=new URL(window.location.href);
+   if(i===sections.length-1 && url.hash!=="#roadmap"){url.hash="roadmap";window.history.replaceState(null,"",url.href);}
+   else if(i!==sections.length-1 && url.hash==="#roadmap"){url.hash="";window.history.replaceState(null,"",url.href);}
+ }catch(e){/* navigation works even in a restricted embedded viewer */}
+
+ const heading=sections[i].querySelector("h1,h2");heading.focus({preventScroll:true});$("main").scrollIntoView({block:"start"});
+}
+navButtons.forEach(btn=>btn.addEventListener("click",()=>go(Number(btn.dataset.go))));
+$("prev").addEventListener("click",()=>go(current-1));
+$("next").addEventListener("click",()=>go(current===sections.length-1?0:current+1));
+function openRoadmapLink(){if(window.location.hash==="#roadmap" && current!==sections.length-1)go(sections.length-1);}
+window.addEventListener("hashchange",openRoadmapLink);
+openRoadmapLink();
+function quiz(name,button,feedback,correct,messages){
+ const fb=$(feedback);
+ $(button).addEventListener("click",()=>{
+   const checked=document.querySelector('input[name="'+name+'"]:checked');
+   if(!checked){fb.textContent="Choose an answer first, then select Check my thinking.";return;}
+   fb.textContent=(checked.value===correct?"That's right. ":"Not quite. ")+messages[checked.value];
+ });
+ document.querySelectorAll('input[name="'+name+'"]').forEach(r=>r.addEventListener("change",()=>fb.textContent=""));
+}
+quiz("source","checkSource","sourceFeedback","judgment",{
+ theory:"No equally likely outcomes or mathematical model were specified. A personal estimate can be informed by evidence and reasoning.",
+ emp:"The example does not give a measured frequency such as 7 successes in 10 attempts. It describes a judgment using several pieces of information.",
+ judgment:"This is informed judgment. Data and experience may support the estimate without uniquely determining it."
+});
+quiz("precision","checkPrecision","precisionFeedback","evidence",{
+ precise:"Extra decimal places show precision, not necessarily accuracy or credibility.",
+ impossible:"Even unprecedented events can be reasoned about using models, relevant evidence and informed judgment. Direct validation may be difficult.",
+ evidence:"Ask what the number means, how it was produced, and what evidence supports it before treating it as reliable."
+});
+$("revealOutcome").addEventListener("click",()=>{
+ $("outcome").hidden=false;$("revealOutcome").setAttribute("aria-expanded","true");$("revealOutcome").textContent="Example outcome revealed";$("revealOutcome").disabled=true;
+ $("outcome").setAttribute("tabindex","-1");$("outcome").focus();
+});
+quiz("outcome","checkOutcome","outcomeFeedback","notcertain",{
+ wrong:"Blue had a 20% chance of occurring. The 80% probability never meant that green was guaranteed.",
+ notcertain:"Blue was less likely, not impossible. One draw does not establish that the probability was wrong, and it does not prove the model correct.",
+ proof:"A possible outcome is consistent with the model, but it does not by itself prove the model or its probability correct."
+});
+function simulate(n){
+ let count=0;for(let i=0;i<n;i++)if(Math.random()<.8)count++;
+ const pct=(100*count/n).toFixed(n===10?0:1).replace(/\.0$/,"");
+ $("simBars").hidden=false;$("obsPct").textContent=pct+"%";$("obsBar").style.width=pct+"%";
+ $("simulationResult").querySelector(".smalltext").textContent="Latest simulation";
+ $("simText").textContent=count+" green and "+(n-count)+" blue out of "+n+" draws. Observed green: "+pct+"%. The model probability is still 80%.";
+}
+$("draw10").addEventListener("click",()=>simulate(10));$("draw100").addEventListener("click",()=>simulate(100));
+$("resetSim").addEventListener("click",()=>{$("simBars").hidden=true;$("simText").textContent="Simulation reset."; $("simulationResult").querySelector(".smalltext").textContent="Results from your simulation will appear here.";});
+let committed=null;
+function setRange(input,output){$(output).textContent=$(input).value+"%";$(input).setAttribute("aria-valuetext",$(input).value+" percent");}
+$("original").addEventListener("input",()=>setRange("original","originalVal"));
+function updateEstimate(){
+ setRange("updated","updatedVal");if(committed===null)return;
+ const diff=Number($("updated").value)-committed;
+ $("changeText").textContent=diff===0?"No change from your original estimate.":Math.abs(diff)+" percentage points "+(diff>0?"higher":"lower")+" than your original estimate.";
+}
+$("updated").addEventListener("input",updateEstimate);
+$("revealInfo").addEventListener("click",()=>{
+ if(committed!==null)return;
+ committed=Number($("original").value);$("committed").textContent=committed+"%";$("original").disabled=true;$("whyOriginal").readOnly=true;
+ $("updated").value=committed;updateEstimate();$("newInfo").hidden=false;$("revealInfo").setAttribute("aria-expanded","true");$("revealInfo").textContent="Original estimate committed";$("revealInfo").disabled=true;
+ const h=$("newInfo").querySelector("h3");h.setAttribute("tabindex","-1");h.focus();
+});
+quiz("exit","checkExit","exitFeedback","investigate",{
+ wrong:"The original forecast allowed a 10% chance of no rain. One observation isn't enough to decide that the probability was invalid.",
+ perfect:"A possible outcome does not prove that its probability was well estimated. Reasoning and evidence still matter.",
+ investigate:"Good probabilistic thinking separates the realization of one outcome from the quality of the original forecast."
+});
+</script>
+</body>
+</html>

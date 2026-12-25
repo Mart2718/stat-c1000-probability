@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Decisions Under Uncertainty | STAT C1000</title>
+<style>
+:root{--ink:#142b38;--muted:#405660;--paper:#fbfaf6;--panel:#fff;--line:#aabdbb;--teal:#125e58;--teal-dark:#0b4743;--soft:#e5f1ee;--gold:#805416;--gold-soft:#fcf1d8;--navy:#173c4a;--focus:#a8410c;--shadow:0 10px 28px #142b3810}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font:1.06rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0 0 .8rem}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1,.hero-title{font:700 clamp(2rem,5vw,3.6rem)/1.13 Georgia,serif;max-width:19ch}h2{font:700 clamp(1.65rem,3.5vw,2.45rem)/1.2 Georgia,serif}.hero-title{font:700 clamp(2rem,5vw,3.6rem)/1.13 Georgia,serif;max-width:19ch}h3{font-size:1.16rem;letter-spacing:0}p:last-child{margin-bottom:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:750;min-height:44px;padding:.65rem 1rem;border-radius:.55rem;border:2px solid var(--teal);background:var(--teal);color:#fff;line-height:1.3;max-width:100%}
+button:hover:not(:disabled){background:var(--teal-dark);border-color:var(--teal-dark)}button.secondary{background:#fff;color:var(--teal-dark)}button.secondary:hover:not(:disabled){background:var(--soft);border-color:var(--teal)}button:disabled{cursor:default;background:#ecefed;color:#405660;border-color:#98a6a4}
+a{color:var(--teal-dark);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.skip{position:absolute;top:-100px;left:1rem;background:#fff;color:var(--teal-dark);z-index:9;padding:.7rem}.skip:focus{top:1rem}
+.shell{max-width:1150px;margin:auto;padding:0 24px}.mast{background:#fff;border-bottom:1px solid var(--line)}.mast .shell{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.06em;color:var(--teal-dark);font-size:.86rem;text-transform:uppercase}.meta{color:var(--muted);font-size:.9rem}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:2.5rem}.side nav{display:grid;gap:.35rem}.side .navtitle{font:800 .85rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;color:var(--muted)}.side button{display:flex;gap:.7rem;align-items:center;text-align:left;font-size:.95rem;font-weight:600;color:var(--ink);background:transparent;min-height:48px;border:2px solid transparent;padding:.6rem .65rem;width:100%}.side button:hover{background:#edf2ef;border-color:var(--line)}.side button[aria-current="step"]{background:var(--soft);border-color:var(--teal);color:var(--teal-dark);font-weight:800}.stepnum{width:1.65rem;min-width:1.65rem;height:1.65rem;display:grid;place-items:center;border:1px solid #9ab0aa;border-radius:50%;font-size:.85rem;font-variant-numeric:tabular-nums}.side button[aria-current="step"] .stepnum{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}.side .note{font-size:.88rem;color:var(--muted);padding-top:1rem;border-top:1px solid var(--line);margin-top:1.2rem}
+.main{min-width:0}.progressline{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);margin-bottom:1rem}.progressline progress{flex:1;min-width:0;height:.65rem;accent-color:var(--teal);border:0;background:var(--soft);border-radius:99px}.progressline progress::-webkit-progress-bar{background:#dbe5e0;border-radius:99px}.progressline progress::-webkit-progress-value{background:var(--teal);border-radius:99px}
+.slide{padding:clamp(1rem,3.7vw,2.4rem);background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}.eyebrow{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.77rem;color:var(--teal-dark);margin-bottom:.7rem}.lead{font-size:1.12rem;line-height:1.65;color:var(--muted);max-width:68ch}.intro{background:var(--navy);color:#fff;margin:0 0 1.25rem;padding:clamp(1.2rem,3vw,2rem);border-radius:.75rem}.intro .eyebrow,.intro .lead{color:#e4f2ed}.intro .hero-title{margin-bottom:1rem}.intro .lead{max-width:56ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}.mini{border:1px solid var(--line);border-radius:.75rem;padding:1rem;min-width:0;background:#fff}.mini .tag{font-size:.78rem;text-transform:uppercase;color:var(--muted);font-weight:750;letter-spacing:.055em;margin:0 0 .45rem}.big{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.04em;font-weight:800;color:var(--teal-dark);font-variant-numeric:tabular-nums;margin-bottom:.6rem}.mini p{font-size:1rem;line-height:1.55}.callout{margin:1.2rem 0;padding:1rem 1.15rem;background:var(--soft);border-left:5px solid var(--teal);border-radius:.35rem .6rem .6rem .35rem}.callout strong,.callout h3{color:var(--teal-dark)}.callout.warn{background:var(--gold-soft);border-color:var(--gold)}.callout.warn strong,.callout.warn h3{color:#704610}.plainlist{margin:.7rem 0 1rem;padding-left:1.4rem}.plainlist li{margin:.4rem 0}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:1rem}.feedback{background:var(--soft);border:1px solid #95b8ad;border-radius:.6rem;padding:1rem;margin-top:1rem}.feedback:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.quiz{margin:1.2rem 0;border:0;padding:0;min-width:0}.quiz legend{font-weight:800;font-size:1.08rem;padding:0;margin:0 0 .7rem;max-width:100%}.choice{display:flex;align-items:flex-start;gap:.7rem;border:2px solid #b7c8c5;padding:.85rem;border-radius:.6rem;margin-bottom:.5rem;cursor:pointer;min-height:44px}.choice:has(input:checked){background:var(--soft);border-color:var(--teal)}.choice input{accent-color:var(--teal);flex-shrink:0;width:1.3rem;height:1.3rem;margin:.2rem 0 0}.choice:focus-within{outline:3px solid var(--focus);outline-offset:2px}.choice:has(input:disabled){cursor:default}
+.forecast{background:var(--navy);color:#fff;border-radius:.8rem;padding:1.3rem;margin:1rem 0}.forecast strong{color:#fff;font-size:clamp(2.5rem,5vw,4rem);display:block;line-height:1.12;margin-bottom:.5rem}.forecast p{color:#f0f7f4}
+.bars{display:grid;gap:.9rem;margin:1rem 0}.barhead{display:flex;justify-content:space-between;gap:.7rem;font-size:.95rem;font-weight:750;margin-bottom:.4rem;flex-wrap:wrap}.bartrack{height:1rem;background:#dce4e1;border-radius:99px;overflow:hidden}.barfill{height:100%;background:var(--teal)}.barfill.hatched{background:repeating-linear-gradient(45deg,#285e8a,#285e8a 5px,#c3d9e9 5px,#c3d9e9 9px)}
+.smalltext{font-size:.9rem;color:var(--muted)}.result{padding:1rem;border:1px solid var(--line);border-radius:.6rem;background:#f5f9f6;margin-top:1rem}.result .big{font-size:2.2rem;margin-bottom:.4rem}.result h3{margin-top:0}.rangebox{padding:1.15rem;border:1px solid var(--line);border-radius:.75rem;margin:1rem 0}.rangebox label{font-weight:750;display:block}.rangebox input[type=range]{width:100%;min-height:44px;accent-color:var(--teal);margin:.35rem 0;cursor:pointer}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem;gap:.5rem;flex-wrap:wrap}.estimate-val{font-variant-numeric:tabular-nums;font-size:2.4rem;font-weight:800;color:var(--teal-dark)}
+textarea{display:block;width:100%;border:1px solid #78908d;border-radius:.55rem;padding:.75rem;min-height:105px;resize:vertical;background:#fff}label.block{display:block;font-weight:700;margin:.85rem 0 .35rem}.footnav{display:flex;justify-content:space-between;gap:.75rem;margin-top:1.2rem;flex-wrap:wrap}.footnav button{min-width:130px}.footnav .next{margin-left:auto}.rule-top{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.4rem}.source{font-size:.87rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:1.4rem}.footer{color:var(--muted);text-align:center;border-top:1px solid var(--line);padding:1rem;font-size:.86rem}
+.terms{display:grid;gap:.75rem;padding:0;margin:1rem 0;list-style:none}.terms li{padding:1rem;border-left:4px solid var(--teal);background:#f2f7f4;border-radius:.25rem .55rem .55rem .25rem}.terms strong{display:block}.equation{font-weight:750;font-variant-numeric:tabular-nums;color:var(--teal-dark);margin:.35rem 0}.sampledots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.28rem;max-width:400px;margin:1rem 0}.sampledots span{display:grid;place-items:center;aspect-ratio:1.2;font-size:.8rem;font-weight:800;border:1px solid #a2b4c6;border-radius:.25rem;color:#164364;background:#dceaf3}.sampledots span.no{background:#faedcf;color:#674710;border-color:#cdb88e}
+.distribution{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:1rem}.distribution li p{margin:0}.distribution .binline{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;flex-wrap:wrap;font-size:.92rem;font-weight:650}.distribution .tail .binname{font-weight:800;color:#704610}.distribution .tail .barfill{background:repeating-linear-gradient(45deg,#805416,#805416 5px,#e7cea0 5px,#e7cea0 9px)}.closing{padding:1.3rem;background:var(--navy);color:#fff;border-radius:.75rem;margin-top:1.2rem}.closing h3,.closing strong{color:#fff}.closing p{color:#f0f7f4}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:1rem}.side .navtitle{margin-bottom:.5rem}.side nav{grid-template-columns:repeat(3,minmax(0,1fr))}.side .note{display:none}.side button{padding:.5rem;font-size:.85rem}.stepnum{width:1.35rem;min-width:1.35rem;height:1.35rem}}
+@media(max-width:520px){.shell{padding-left:12px;padding-right:12px}.layout{padding-top:1rem}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.slide{padding:1rem}.grid2{grid-template-columns:1fr}.mast .shell{gap:.3rem}.progressline{gap:.5rem}.footnav button{min-width:0}.actions button{max-width:100%}.sampledots{gap:.2rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.side,.footnav,.progressline,.mast,.footer,.actions,button,.skip{display:none!important}.layout{display:block}.slide[hidden]{display:block!important}.slide{box-shadow:none;border:0;margin-bottom:1rem;page-break-after:always}.intro,.forecast,.closing{color:#142b38;background:#fff;border:1px solid #555}.intro .lead,.intro .eyebrow,.forecast strong,.forecast p,.closing h3,.closing p,.closing strong{color:#142b38}}
+
+.side button{overflow-wrap:anywhere}.intro .hero-title:focus-visible{outline:3px solid #fff;outline-offset:4px}.skip:focus{outline:3px solid var(--focus);outline-offset:4px}@media(forced-colors:active){button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible,.intro .hero-title:focus-visible{outline:3px solid Highlight;outline-offset:3px}.bartrack{border:1px solid CanvasText}.barfill{background:Highlight!important}.side button[aria-current="step"]{border:2px solid Highlight}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="mast"><div class="shell"><div class="brand">STAT C1000 · After Module 8</div><span class="meta">Self-paced synthesis · 12–18 minutes</span></div></header>
+<div class="shell layout">
+<aside class="side"><p class="navtitle">Explore the lesson</p>
+<nav aria-label="Lesson sections" id="stepnav">
+<button type="button" data-go="0" aria-current="step"><span class="stepnum" aria-hidden="true">1</span> The bigger picture</button>
+<button type="button" data-go="1"><span class="stepnum" aria-hidden="true">2</span> Make a decision</button>
+<button type="button" data-go="2"><span class="stepnum" aria-hidden="true">3</span> Evaluate your decision</button>
+<button type="button" data-go="3"><span class="stepnum" aria-hidden="true">4</span> Can we trust the probability?</button>
+<button type="button" data-go="4"><span class="stepnum" aria-hidden="true">5</span> From probability to inference</button>
+<button type="button" data-go="5"><span class="stepnum" aria-hidden="true">6</span> Your turn</button>
+</nav>
+<p class="note">Revisit any section at your own pace. Your choices and optional notes stay on this page; they are not collected or submitted.</p></aside>
+<main class="main" id="main" tabindex="-1">
+<h1 class="visually-hidden">STAT C1000: Making Decisions Under Uncertainty</h1>
+<div class="progressline"><span id="count">Section 1 of 6</span><progress id="progress" max="6" value="1" aria-label="Lesson section progress"></progress></div>
+<noscript><p class="callout warn">JavaScript is needed for the interactive activities. You can read the main lesson text below without JavaScript.</p><style>.slide[hidden]{display:block!important;margin-top:1rem}.side,.footnav,.progressline,.actions,button[data-interactive],.js-only{display:none!important}</style></noscript>
+<section class="slide" id="s1" aria-labelledby="h1">
+<div class="intro"><p class="eyebrow">From probability to statistical inference</p><h2 id="h1" class="hero-title" tabindex="-1">Making Decisions Under Uncertainty</h2><p class="lead">A good decision does not require knowing what will happen. It requires reasoning well with the information available to us.</p></div>
+<p>At the beginning of this unit, we explored what it means to think probabilistically: where probabilities come from, what makes them credible, and why a single outcome doesn't tell the whole story.</p>
+<p>Since then, we have learned to describe uncertainty, reason with expected values, model repeated outcomes, and understand sampling variability. Now let's bring those tools together. <a href="STAT_C1000_Thinking_Probabilistically.html#roadmap">Revisit our Thinking Probabilistically roadmap</a> whenever you want to reconnect with the bigger picture.</p>
+<h3>Thinking in bets</h3>
+<p>In her book <em>Thinking in Bets</em>, author Annie Duke explores how we can make better decisions when the future is uncertain. A bet, in this sense, is a metaphor for a choice we make without knowing its eventual outcome.</p>
+<ul class="terms" role="list">
+<li><strong>Separate decisions from outcomes.</strong>A reasonable decision can lead to an unfavorable result; a poor decision can lead to a favorable result.</li>
+<li><strong>Be comfortable with uncertainty.</strong>We can act thoughtfully without claiming that we know what will happen.</li>
+<li><strong>Evaluate the information and the alternatives.</strong>Ask what supports the probability, what could happen, and what matters to the decision.</li>
+<li><strong>Stay open to new evidence.</strong>Reconsider your beliefs when relevant information changes.</li>
+</ul>
+<div class="callout"><h3>Our goal</h3><p>Use the mathematics we have learned to improve our reasoning, not to eliminate all uncertainty. In this lesson, you will make a decision, evaluate the process behind it, and explore how evidence from more than one outcome can inform what we believe. This is a short preparation for Navigating Uncertainty, not an additional graded assignment.</p></div>
+<p class="source">Connection for further reading: Annie Duke, <em>Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts</em> (2018). Her short article <a href="https://www.annieduke.com/dont-be-a-resulter/">Don't Be a Resulter</a> explains why an outcome alone is not a reliable measure of decision quality.</p>
+</section>
+<section class="slide" id="s2" aria-labelledby="h2" hidden>
+<p class="eyebrow">A decision before the outcome</p><h2 id="h2" tabindex="-1">What would you do?</h2>
+<p class="lead">Imagine you are organizing a student club event at your college. You need to decide today whether to keep it outdoors tomorrow or move it indoors.</p>
+<div class="forecast"><p class="eyebrow" style="color:#e4f2ed">Hypothetical forecast</p><strong>80%</strong><p>Chance of rain during your event.</p></div>
+<div class="grid2">
+<article class="mini"><p class="tag">Option A</p><h3>Keep the event outdoors</h3><p><strong>If it doesn't rain:</strong> no additional cost.</p><p><strong>If it rains:</strong> $500 in lost expenses.</p></article>
+<article class="mini"><p class="tag">Option B</p><h3>Move the event indoors</h3><p><strong>Either way:</strong> a guaranteed additional cost of $250, and the event can proceed regardless of rain.</p></article>
+</div>
+<p class="smalltext">These costs and the forecast are invented for this activity. For now, assume the forecast is well supported and the cost estimates are reasonable.</p>
+<fieldset class="quiz js-only" id="decisionGroup"><legend>Commit to a choice before you see the weather outcome.</legend><label class="choice"><input type="radio" name="decision" value="outside"> Keep the event outdoors.</label><label class="choice"><input type="radio" name="decision" value="inside"> Move the event indoors.</label></fieldset>
+<div class="js-only"><label for="reason" class="block">What factors influenced your decision? (Optional; for your own reflection.)</label><textarea id="reason" rows="3" placeholder="Consider the likelihood, consequences, or what matters most to you."></textarea></div>
+<button type="button" id="commit" data-interactive aria-controls="outcome" aria-expanded="false">Commit and reveal the outcome</button>
+<div class="feedback" id="commitMessage" role="status" aria-live="polite"></div>
+<div class="result" id="outcome" hidden>
+<h3 id="outcomeHeading" tabindex="-1">It didn't rain!</h3>
+<p>The event day was dry. This is a possible example outcome, not a randomly generated weather result.</p>
+<p id="decisionResult"></p>
+<fieldset class="quiz"><legend>Does the dry day establish whether your decision was good or bad?</legend>
+<label class="choice"><input type="radio" name="result" value="outcome"> Yes. The option with the lower cost that day was the better decision.</label>
+<label class="choice"><input type="radio" name="result" value="process"> No. We should evaluate what was known when we made the decision, including the probabilities and consequences.</label>
+<label class="choice"><input type="radio" name="result" value="forecast"> Yes. Because it didn't rain, the 80% forecast must have been wrong.</label></fieldset>
+<button type="button" id="checkResult" data-interactive>Check my thinking</button><div class="feedback" id="resultFeedback" role="status" aria-live="polite"></div>
+<div class="callout"><strong>Resulting</strong><p>Annie Duke uses this term to describe judging decisions solely by their outcomes. The same reasoning also applies when evaluating a probability estimate: a 20% possibility is still possible!</p></div>
+</div>
+<noscript><div class="callout"><h3>Example outcome: no rain</h3><p>Moving indoors would have cost $250; remaining outdoors would have cost $0. This outcome alone does not tell us whether either choice was well reasoned. The forecast allowed a 20% chance of no rain.</p></div></noscript>
+</section>
+<section class="slide" id="s3" aria-labelledby="h3" hidden>
+<p class="eyebrow">Module 5 · Expected value</p><h2 id="h3" tabindex="-1">Evaluate the decision, not just the result</h2>
+<p class="lead">Let's return to the information available before the event. Suppose minimizing additional financial costs is the primary goal.</p>
+<div class="grid2">
+<div class="mini"><p class="tag">Outdoors</p><div class="big">$400</div><p>Expected additional cost</p><p class="equation">0.80 × $500 + 0.20 × $0 = $400</p></div>
+<div class="mini"><p class="tag">Indoors</p><div class="big">$250</div><p>Expected additional cost</p><p class="equation">1.00 × $250 = $250</p></div>
+</div>
+<div class="bars" aria-label="Comparison of expected costs"><div><div class="barhead"><span>Keep outdoors</span><span>$400</span></div><div class="bartrack" aria-hidden="true"><div class="barfill hatched" style="width:80%"></div></div></div><div><div class="barhead"><span>Move indoors</span><span>$250</span></div><div class="bartrack" aria-hidden="true"><div class="barfill" style="width:50%"></div></div></div></div>
+<div class="callout"><p><strong>Under these assumptions, moving indoors minimizes expected additional cost.</strong> It was a reasonable choice even though it didn't rain. The expected cost is a long-run average, not a guarantee of any particular event's cost.</p></div>
+<div class="rangebox js-only"><h3>Explore a different forecast</h3><p>Before making a decision in a similar hypothetical situation, imagine the estimated probability of rain changes. Keep the costs the same.</p><label for="rainChance">Chance of rain</label><div class="estimate-val" id="rainVal">80%</div><input type="range" id="rainChance" min="0" max="100" step="5" value="80" aria-describedby="rangeHelp"><div class="scale" id="rangeHelp"><span>0% · Impossible</span><span>50%</span><span>100% · Certain</span></div>
+<div class="bars" aria-label="Expected cost at the selected forecast"><div><div class="barhead"><span>Outdoors</span><span id="outCost">$400</span></div><div class="bartrack" aria-hidden="true"><div id="outBar" class="barfill hatched" style="width:80%"></div></div></div><div><div class="barhead"><span>Indoors</span><span>$250</span></div><div class="bartrack" aria-hidden="true"><div class="barfill" style="width:50%"></div></div></div></div>
+<p id="costConclusion" role="status" aria-live="polite">At 80%, moving indoors has the lower expected additional cost.</p>
+</div>
+<h3>But a good decision involves more than a calculation.</h3><p>Other considerations might include the number of people who can attend, access to the space, the impact on participants if the event is canceled, or the group's ability to absorb a loss.</p>
+<p><strong>Probability informs our decisions; it does not tell us what we should value.</strong></p>
+</section>
+<section class="slide" id="s4" aria-labelledby="h4" hidden>
+<p class="eyebrow">Modules 6–8 · Modeling and variability</p><h2 id="h4" tabindex="-1">Can we trust the probability?</h2>
+<p class="lead">One dry day does not establish that an 80% chance of rain was poorly estimated. What if we had more evidence to examine?</p>
+<p>Imagine we examine <strong>50 comparable occasions</strong> when the forecast assigned an 80% chance of rain. The following is a fictional set of observed outcomes.</p>
+<div class="grid2"><div class="mini"><p class="tag">Model forecast</p><div class="big">80%</div><p>Across many batches of 50, we would expect an average of 40 rainy occasions.</p></div><div class="mini"><p class="tag">Observed frequency</p><div class="big">68%</div><p>Rain occurred on 34 of the 50 occasions.</p></div></div>
+<div class="sampledots" id="sampleDots" aria-hidden="true"></div><p class="smalltext">R = rain (34 occasions); N = no rain (16 occasions). The tiles illustrate the totals; their ordering is not historical data.</p>
+<h3>Could ordinary random variation produce this difference?</h3>
+<p>Before deciding that the forecasting model is overestimating rainfall, let's see what repeated samples might look like if the 80% probability were appropriate.</p>
+<div class="callout"><strong>Our simplified model:</strong> Each virtual batch contains 50 independent occasions, each having an 80% chance of rain. Real weather events may be dependent, so comparable observations and model assumptions matter.</div>
+<div class="js-only">
+<h3>Explore repeated samples</h3>
+<p>Each button generates new virtual batches of 50. Count how often the number of rainy occasions is 34 or fewer—the observed result or an even lower count. No additional formula is required.</p>
+<div class="actions"><button type="button" id="sim100">Simulate 100 more batches</button><button type="button" id="sim1000" class="secondary">Simulate 1,000 more batches</button><button type="button" id="simReset" class="secondary">Reset simulation</button></div>
+<div class="result"><p id="simPrompt">Run the simulation to see how often different rain counts occur under the 80% model.</p><p id="simSummary" role="status" aria-live="polite"></p>
+<div id="simChart" hidden>
+<h3>Distribution of simulated batches</h3>
+<p class="smalltext">Number of rainy occasions in each group of 50. The bar lengths show the percentage of simulated batches in each category.</p>
+<ul class="distribution" role="list">
+<li class="tail"><div class="binline"><span class="binname">34 or fewer (observed or lower)</span><span id="bin0">0 (0%)</span></div><div class="bartrack" aria-hidden="true"><div id="bar0" class="barfill" style="width:0%"></div></div></li>
+<li><div class="binline"><span>35–37</span><span id="bin1">0 (0%)</span></div><div class="bartrack" aria-hidden="true"><div id="bar1" class="barfill" style="width:0%"></div></div></li>
+<li><div class="binline"><span>38–40</span><span id="bin2">0 (0%)</span></div><div class="bartrack" aria-hidden="true"><div id="bar2" class="barfill" style="width:0%"></div></div></li>
+<li><div class="binline"><span>41–43</span><span id="bin3">0 (0%)</span></div><div class="bartrack" aria-hidden="true"><div id="bar3" class="barfill" style="width:0%"></div></div></li>
+<li><div class="binline"><span>44–50</span><span id="bin4">0 (0%)</span></div><div class="bartrack" aria-hidden="true"><div id="bar4" class="barfill" style="width:0%"></div></div></li>
+</ul>
+<p class="smalltext">These are simulated results, not real weather observations. Each run varies. Even if a simulation generates no batches with 34 or fewer rainy occasions, that doesn't make such an outcome impossible.</p>
+</div></div>
+</div>
+<noscript><p class="smalltext">In the simplified model, batches with 34 or fewer rainy occasions are possible but uncommon (about 3 out of 100 in the long run).</p></noscript>
+<div class="callout warn"><h3>Think about what you observed</h3><p>If 34 or fewer rainy occasions are uncommon under the 80% model, that gives us a reason to examine the model more carefully. It does not prove that the 80% forecast was wrong. An unlikely sample is still a possible sample.</p><p>More evidence can help us evaluate a probability estimate, but the quality of the evidence and our assumptions remain important.</p></div>
+</section>
+<section class="slide" id="s5" aria-labelledby="h5" hidden>
+<p class="eyebrow">Looking ahead</p><h2 id="h5" tabindex="-1">From probability to statistical inference</h2>
+<p class="lead">We've been using probability to ask about what could happen. Now we have observed some outcomes and want to understand what they tell us about the underlying process.</p>
+<div class="grid2">
+<article class="mini"><p class="tag">Probability reasoning</p><h3>Start with a model.</h3><p>Suppose the rain probability is 80%. What kinds of outcomes might we see in groups of 50?</p><p class="equation">Model → possible data</p></article>
+<article class="mini"><p class="tag">Statistical inference</p><h3>Start with observed data.</h3><p>We observed rain on 34 of 50 occasions. What can these outcomes tell us about the probability model?</p><p class="equation">Data → evidence about a model</p></article>
+</div>
+<div class="callout"><h3>Two questions we will learn to answer</h3><ul class="plainlist"><li><strong>Estimating:</strong> What values of the underlying rain proportion are reasonable given the observed data? (Confidence intervals)</li><li><strong>Evaluating a claim:</strong> Is the observed outcome unusual enough under the 80% model to give us evidence against it? (Hypothesis testing)</li></ul><p>You do not need to calculate a confidence interval or conduct a hypothesis test yet. We will develop those tools in the next unit.</p></div>
+<fieldset class="quiz js-only" id="bridgeQuiz"><legend>What is the most defensible interpretation of 34 out of 50 rainy occasions in this example?</legend><label class="choice"><input type="radio" name="bridge" value="proof"> It proves the actual chance was 68%.</label><label class="choice"><input type="radio" name="bridge" value="irrelevant"> Because 34 is possible, the observed evidence tells us nothing.</label><label class="choice"><input type="radio" name="bridge" value="evaluate"> It may raise a reasonable question about the 80% model. We need to consider sampling variability, data quality, and the model's assumptions.</label></fieldset>
+<button type="button" data-interactive id="checkBridge">Check my thinking</button><div class="feedback" id="bridgeFeedback" role="status" aria-live="polite"></div>
+<div class="callout warn"><p><strong>Important:</strong> The frequency of results like this when a model is assumed true is not the probability that the model itself is wrong. Evidence can lead us to reconsider a claim without giving us certainty.</p></div>
+</section>
+<section class="slide" id="s6" aria-labelledby="h6" hidden>
+<p class="eyebrow">Your next assignment</p><h2 id="h6" tabindex="-1">Now you are the probability estimator</h2>
+<p class="lead">In <strong>Navigating Uncertainty</strong>, you will move beyond this hypothetical example and experience probabilistic reasoning in your own life.</p>
+<h3>Four thinkers, different habits of mind</h3>
+<p>Choose one thinker through the resource menu in your assignment. All four connect to the reasoning skills we have been developing.</p>
+<ul class="terms" role="list">
+<li><strong>Daniel Kahneman — notice predictable thinking errors.</strong>What shortcuts or biases might affect your judgments?</li>
+<li><strong>Julia Galef — seek understanding rather than defend beliefs.</strong>Are you open to evidence that challenges what you want to believe?</li>
+<li><strong>Dan Levy — put numbers on uncertainty.</strong>Can you make your estimates explicit and update them as information changes?</li>
+<li><strong>Annie Duke — separate decision quality from outcome quality.</strong>Can you evaluate your reasoning without letting the eventual result determine your judgment?</li>
+</ul>
+<h3>How this prepares you for Navigating Uncertainty</h3>
+<ol class="plainlist">
+<li>Choose a clearly defined, low-stakes uncertain event in your own life that will resolve within the coming week.</li>
+<li>Record your starting probability and your reasoning. Track how your estimates change as you encounter relevant information.</li>
+<li>Do your own thinking first. Later, use AI to critique your updating process, then critically evaluate its critique.</li>
+<li>Reflect on the outcome and your experience in <em>The Reveal</em>, the assignment's discussion component.</li>
+</ol>
+<p class="smalltext">This is a preview, not a new graded task. Follow the full instructions, required resources, deadlines, and submission requirements in the Canvas assignment.</p>
+<div class="callout"><h3>Before you begin, consider</h3><ul class="plainlist"><li>What information would make a probability estimate more or less credible?</li><li>How much evidence would prompt you to change your mind?</li><li>How will you evaluate your reasoning without judging it solely by what happened?</li></ul></div>
+<div class="closing"><h3>A reminder from Dr. Romero</h3><p>The goal is not to be right every time. It is to become more thoughtful about how we form beliefs, more willing to revise them when we encounter new evidence, and more capable of making decisions when we do not know exactly what will happen.</p><p>We've learned how to quantify and model uncertainty. Your next step is to put those ideas into practice. Then, in statistical inference, we'll explore how to use evidence to draw meaningful conclusions while acknowledging uncertainty.</p><p><strong>Return to your course module and begin Navigating Uncertainty — Part A.</strong></p></div>
+</section>
+<nav class="footnav" aria-label="Lesson navigation"><button class="secondary" type="button" id="prev" disabled>← Previous</button><button class="next" type="button" id="next">Next section →</button></nav>
+</main></div>
+<footer class="footer">STAT C1000 · From probability to statistical inference</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sections=Array.from(document.querySelectorAll(".slide"));
+const navButtons=Array.from(document.querySelectorAll("[data-go]"));
+let current=0;
+function go(i){
+ if(i<0||i>=sections.length)return;
+ current=i;
+ sections.forEach((s,j)=>s.hidden=j!==i);
+ navButtons.forEach((n,j)=>{if(j===i)n.setAttribute("aria-current","step");else n.removeAttribute("aria-current");});
+ $("count").textContent="Section "+(i+1)+" of "+sections.length;
+ $("progress").value=i+1;
+ $("prev").disabled=i===0;
+ $("next").textContent=i===sections.length-1?"Back to beginning ↶":"Next section →";
+ const heading=sections[i].querySelector("h1,h2");
+ heading.focus({preventScroll:true});$("main").scrollIntoView({block:"start"});
+}
+navButtons.forEach(btn=>btn.addEventListener("click",()=>go(Number(btn.dataset.go))));
+$("prev").addEventListener("click",()=>go(current-1));
+$("next").addEventListener("click",()=>go(current===sections.length-1?0:current+1));
+function quiz(name,button,feedback,correct,messages){
+ const fb=$(feedback);
+ $(button).addEventListener("click",()=>{
+   const picked=document.querySelector('input[name="'+name+'"]:checked');
+   if(!picked){fb.textContent="Choose an answer first, then select Check my thinking.";return;}
+   fb.textContent=(picked.value===correct?"That's right. ":"Not quite. ")+messages[picked.value];
+ });
+ document.querySelectorAll('input[name="'+name+'"]').forEach(r=>r.addEventListener("change",()=>{fb.textContent="";}));
+}
+let committed=false;
+$("commit").addEventListener("click",()=>{
+ if(committed)return;
+ const selected=document.querySelector('input[name="decision"]:checked');
+ if(!selected){$("commitMessage").textContent="Choose an option before revealing the outcome.";return;}
+ committed=true;
+ document.querySelectorAll('input[name="decision"]').forEach(r=>r.disabled=true);
+ $("reason").readOnly=true;
+ $("commitMessage").textContent="";
+ $("decisionResult").textContent=selected.value==="inside"?"Your original choice was to move indoors, costing an additional $250, while the outdoor option would have cost $0 on this particular day.":"Your original choice was to stay outdoors, costing an additional $0 on this particular day, while moving indoors would have cost $250.";
+ $("outcome").hidden=false;
+ $("commit").setAttribute("aria-expanded","true");$("commit").textContent="Decision committed — outcome revealed";$("commit").disabled=true;
+ $("outcomeHeading").focus();
+});
+quiz("result","checkResult","resultFeedback","process",{
+ outcome:"A single favorable or unfavorable cost does not establish decision quality. We should examine the information and alternatives available before the outcome was known.",
+ process:"Reasoning well requires considering the available evidence, alternatives, and consequences. It cannot guarantee a favorable outcome.",
+ forecast:"An 80% chance of rain includes a 20% chance of no rain. Seeing no rain once does not establish that the probability was poorly estimated."
+});
+function money(n){return "$"+n.toLocaleString("en-US",{maximumFractionDigits:0});}
+function updateCost(){
+ const p=Number($("rainChance").value),cost=p*5;
+ $("rainVal").textContent=p+"%";$("rainChance").setAttribute("aria-valuetext",p+" percent");
+ $("outCost").textContent=money(cost);$("outBar").style.width=p+"%";
+ $("costConclusion").textContent="At "+p+"%, "+(cost===250?"both options have the same expected additional cost ($250).":(cost<250?"keeping the event outdoors":"moving indoors")+" has the lower expected additional cost.");
+}
+$("rainChance").addEventListener("input",updateCost);updateCost();
+const dots=$("sampleDots");
+for(let i=0;i<50;i++){const tile=document.createElement("span");tile.textContent=i<34?"R":"N";if(i>=34)tile.className="no";dots.appendChild(tile);}
+let counts=[0,0,0,0,0],total=0;
+function findBin(r){return r<=34?0:r<=37?1:r<=40?2:r<=43?3:4;}
+function percent(n){return total?(100*n/total).toFixed(1).replace(/\.0$/,"")+"%":"0%";}
+function simulate(n){
+ for(let i=0;i<n;i++){
+  let rains=0;for(let j=0;j<50;j++)if(Math.random()<0.8)rains++;
+  counts[findBin(rains)]++;total++;
+ }
+ $("simChart").hidden=false;$("simPrompt").textContent="Cumulative simulation results";
+ for(let i=0;i<counts.length;i++){$("bin"+i).textContent=counts[i].toLocaleString("en-US")+" ("+percent(counts[i])+")";$("bar"+i).style.width=(counts[i]/total*100)+"%";}
+ $("simSummary").textContent=counts[0].toLocaleString("en-US")+" of "+total.toLocaleString("en-US")+" simulated batches ("+percent(counts[0])+") had 34 or fewer rainy occasions. Each batch has 50 independent occasions under the 80% model.";
+}
+$("sim100").addEventListener("click",()=>simulate(100));$("sim1000").addEventListener("click",()=>simulate(1000));
+$("simReset").addEventListener("click",()=>{counts=[0,0,0,0,0];total=0;$("simChart").hidden=true;$("simPrompt").textContent="Run the simulation to see how often different rain counts occur under the 80% model.";$("simSummary").textContent="Simulation reset.";});
+quiz("bridge","checkBridge","bridgeFeedback","evaluate",{
+ proof:"68% is the proportion observed in this sample. It is evidence, not proof that the underlying probability equals 68%.",
+ irrelevant:"An outcome can be possible yet unusual under the model. That can be informative, even though it is not conclusive.",
+ evaluate:"This is the reasoning we will use when studying statistical inference: examine evidence, consider random variation, and question our assumptions without demanding absolute certainty."
+});
+</script>
+</body>
+</html>
